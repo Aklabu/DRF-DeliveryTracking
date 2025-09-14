@@ -1,0 +1,785 @@
+{
+	"info": {
+		"_postman_id": "4d40c291-fa12-45bc-9c90-0f5efd44a023",
+		"name": "Carrier Delivery Tracking",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "46563624",
+		"_collection_link": "https://speeding-capsule-2516361.postman.co/workspace/Mr.-Labu's-Workspace~a0a19072-c1cd-4710-8246-bf2baee24940/collection/46563624-4d40c291-fa12-45bc-9c90-0f5efd44a023?action=share&source=collection_link&creator=46563624"
+	},
+	"item": [
+		{
+			"name": "register",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "email",
+							"value": "driver1@gmail.com",
+							"type": "text"
+						},
+						{
+							"key": "password",
+							"value": "#jvai2025",
+							"type": "text"
+						},
+						{
+							"key": "confirm_password",
+							"value": "#jvai2025",
+							"type": "text"
+						},
+						{
+							"key": "full_name",
+							"value": "Labu",
+							"type": "text"
+						},
+						{
+							"key": "birth_date",
+							"value": "2000-01-01",
+							"type": "text"
+						},
+						{
+							"key": "gender",
+							"value": "male",
+							"type": "text"
+						},
+						{
+							"key": "address",
+							"value": "Dhaka",
+							"type": "text"
+						},
+						{
+							"key": "phone_number",
+							"value": "01788000412",
+							"type": "text"
+						},
+						{
+							"key": "national_id",
+							"value": "3758620102",
+							"type": "text"
+						},
+						{
+							"key": "license_number",
+							"value": "987654321",
+							"type": "text"
+						},
+						{
+							"key": "vehicle_number",
+							"value": "123",
+							"type": "text"
+						},
+						{
+							"key": "additional_info",
+							"value": "For emergency contact - 017",
+							"type": "text"
+						},
+						{
+							"key": "profile_picture",
+							"type": "file",
+							"src": "/C:/Users/mdjon/Pictures/New folder/premium_photo-1689568126014-06fea9d5d341.jpg"
+						}
+					]
+				},
+				"url": {
+					"raw": "http://127.0.0.1:8000/api/accounts/register/",
+					"protocol": "http",
+					"host": [
+						"127",
+						"0",
+						"0",
+						"1"
+					],
+					"port": "8000",
+					"path": [
+						"api",
+						"accounts",
+						"register",
+						""
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "login",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"email\": \"driver1@gmail.com\",\r\n  \"password\": \"#jvai2025\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://127.0.0.1:8000/api/accounts/login/",
+					"protocol": "http",
+					"host": [
+						"127",
+						"0",
+						"0",
+						"1"
+					],
+					"port": "8000",
+					"path": [
+						"api",
+						"accounts",
+						"login",
+						""
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "logout",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzU2ODUxMzIxLCJpYXQiOjE3NTY1OTIxMjEsImp0aSI6IjVmN2NlZGFkYzhhNjQxMGRiMTE1NzMzY2IxYzFhMWFlIiwidXNlcl9pZCI6IjMifQ.k70kq3mFyPQVmMrTIsfU28Nt8ElhRQ2amFuWCzrn2Cg",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"refresh\": \"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc1NzQ1NjEyMSwiaWF0IjoxNzU2NTkyMTIxLCJqdGkiOiIwZGE3YTg4ZTdkOTQ0M2MzYTUxNDcwYTIwZGZkOWQwZiIsInVzZXJfaWQiOiIzIn0.sPbRCo0MQ30GmePy8__wCFy-0XigWsycQsouxII-Y9w\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://127.0.0.1:8000/api/accounts/logout/",
+					"protocol": "http",
+					"host": [
+						"127",
+						"0",
+						"0",
+						"1"
+					],
+					"port": "8000",
+					"path": [
+						"api",
+						"accounts",
+						"logout",
+						""
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "password change",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzU2ODUxMzIxLCJpYXQiOjE3NTY1OTIxMjEsImp0aSI6IjVmN2NlZGFkYzhhNjQxMGRiMTE1NzMzY2IxYzFhMWFlIiwidXNlcl9pZCI6IjMifQ.k70kq3mFyPQVmMrTIsfU28Nt8ElhRQ2amFuWCzrn2Cg",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"old_password\": \"#jvai2025\",\r\n  \"new_password\": \"@jvai2025\",\r\n  \"confirm_password\": \"@jvai2025\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://127.0.0.1:8000/api/accounts/password/change/",
+					"protocol": "http",
+					"host": [
+						"127",
+						"0",
+						"0",
+						"1"
+					],
+					"port": "8000",
+					"path": [
+						"api",
+						"accounts",
+						"password",
+						"change",
+						""
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "password forgot",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzU2ODUxMzIxLCJpYXQiOjE3NTY1OTIxMjEsImp0aSI6IjVmN2NlZGFkYzhhNjQxMGRiMTE1NzMzY2IxYzFhMWFlIiwidXNlcl9pZCI6IjMifQ.k70kq3mFyPQVmMrTIsfU28Nt8ElhRQ2amFuWCzrn2Cg",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"email\": \"driver2@gmail.com\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://127.0.0.1:8000/api/accounts/password/forgot/",
+					"protocol": "http",
+					"host": [
+						"127",
+						"0",
+						"0",
+						"1"
+					],
+					"port": "8000",
+					"path": [
+						"api",
+						"accounts",
+						"password",
+						"forgot",
+						""
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "password reset",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"email\": \"driver1@gmail.com\",\r\n  \"otp\": \"1699\",\r\n  \"new_password\": \"#jvai2025\",\r\n  \"confirm_password\": \"#jvai2025\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://127.0.0.1:8000/api/accounts/password/reset/",
+					"protocol": "http",
+					"host": [
+						"127",
+						"0",
+						"0",
+						"1"
+					],
+					"port": "8000",
+					"path": [
+						"api",
+						"accounts",
+						"password",
+						"reset",
+						""
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "profile",
+			"request": {
+				"method": "GET",
+				"header": []
+			},
+			"response": []
+		},
+		{
+			"name": "update profile",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzU3NDQwMDY4LCJpYXQiOjE3NTcxODA4NjgsImp0aSI6IjI0NWUwN2U5ZjYyOTQ1ZDk4OWI0MzZhZjNhZDllOTAyIiwidXNlcl9pZCI6IjIifQ.3wo2D44_oR2T2YZaWD4kIKT6MFKe_B_mLe6T0YcEB14",
+							"type": "string"
+						}
+					]
+				},
+				"method": "PATCH",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "email",
+							"value": "driver1@gmail.com",
+							"type": "text"
+						},
+						{
+							"key": "full_name",
+							"value": "Mr. Heavy",
+							"type": "text"
+						},
+						{
+							"key": "birth_date",
+							"value": "1998-07-06",
+							"type": "text"
+						},
+						{
+							"key": "gender",
+							"value": "male",
+							"type": "text"
+						},
+						{
+							"key": "address",
+							"value": "Mohammadpur",
+							"type": "text"
+						},
+						{
+							"key": "phone_no",
+							"value": "01755225522",
+							"type": "text"
+						},
+						{
+							"key": "national_id",
+							"value": "123",
+							"type": "text"
+						},
+						{
+							"key": "license_number",
+							"value": "456",
+							"type": "text"
+						},
+						{
+							"key": "vehicle_number",
+							"value": "789",
+							"type": "text"
+						},
+						{
+							"key": "additional_info",
+							"value": "Contact - 789",
+							"type": "text"
+						},
+						{
+							"key": "profile_picture",
+							"type": "file",
+							"src": []
+						}
+					]
+				},
+				"url": {
+					"raw": "http://127.0.0.1:8000/api/accounts/profile/",
+					"protocol": "http",
+					"host": [
+						"127",
+						"0",
+						"0",
+						"1"
+					],
+					"port": "8000",
+					"path": [
+						"api",
+						"accounts",
+						"profile",
+						""
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "current loadsheets",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzU2OTMxMzA1LCJpYXQiOjE3NTY2NzIxMDUsImp0aSI6ImNjMzc4Mzc5NjhlZDQ2NjI4NTU2ODZkZjA5ZGFlOWVkIiwidXNlcl9pZCI6IjIifQ.FQ8Z3iA7L54Tjrc8xkWbTp-9pU9pUrFms-uZ72ITa6Q",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://127.0.0.1:8000/api/driver/current/",
+					"protocol": "http",
+					"host": [
+						"127",
+						"0",
+						"0",
+						"1"
+					],
+					"port": "8000",
+					"path": [
+						"api",
+						"driver",
+						"current",
+						""
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "specific loadsheet",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzU2OTMxMzA1LCJpYXQiOjE3NTY2NzIxMDUsImp0aSI6ImNjMzc4Mzc5NjhlZDQ2NjI4NTU2ODZkZjA5ZGFlOWVkIiwidXNlcl9pZCI6IjIifQ.FQ8Z3iA7L54Tjrc8xkWbTp-9pU9pUrFms-uZ72ITa6Q",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://127.0.0.1:8000/api/driver/current/:loadsheet_id/",
+					"protocol": "http",
+					"host": [
+						"127",
+						"0",
+						"0",
+						"1"
+					],
+					"port": "8000",
+					"path": [
+						"api",
+						"driver",
+						"current",
+						":loadsheet_id",
+						""
+					],
+					"variable": [
+						{
+							"key": "loadsheet_id",
+							"value": "000001"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "specific loadsheet add tasks",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzU2ODUzMjg3LCJpYXQiOjE3NTY1OTQwODcsImp0aSI6IjZjN2M3MWRhYTE0ZTQ0NmViNDRiOWQzMmFiZTI1ODlhIiwidXNlcl9pZCI6IjIifQ.xNjWMqHSt4FovvCbFIOn8MghgavAeKxa_X7D840_foU",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"customer_name\": \"John\",\r\n  \"customer_phone\": \"+1234567890\",\r\n  \"customer_email\": \"john@example.com\",\r\n  \"customer_address\": \"123 Main Street, City, State\",\r\n  \"job_id\": \"job01\",\r\n  \"from_location\": \"Warehouse A\",\r\n  \"to_location\": \"Customer Location\",\r\n  \"cubic_feet\": 15.5,\r\n  \"price_per_cubic_feet\": 2.75,\r\n  \"blanket\": 3,\r\n  \"customer_balance\": 42.63\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://127.0.0.1:8000/api/driver/current/:loadsheet_id/tasks/",
+					"protocol": "http",
+					"host": [
+						"127",
+						"0",
+						"0",
+						"1"
+					],
+					"port": "8000",
+					"path": [
+						"api",
+						"driver",
+						"current",
+						":loadsheet_id",
+						"tasks",
+						""
+					],
+					"variable": [
+						{
+							"key": "loadsheet_id",
+							"value": "000001"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "loadsheet update",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzU2OTMxMzA1LCJpYXQiOjE3NTY2NzIxMDUsImp0aSI6ImNjMzc4Mzc5NjhlZDQ2NjI4NTU2ODZkZjA5ZGFlOWVkIiwidXNlcl9pZCI6IjIifQ.FQ8Z3iA7L54Tjrc8xkWbTp-9pU9pUrFms-uZ72ITa6Q",
+							"type": "string"
+						}
+					]
+				},
+				"method": "PATCH",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://127.0.0.1:8000/api/driver/current/:loadsheet_id/update/",
+					"protocol": "http",
+					"host": [
+						"127",
+						"0",
+						"0",
+						"1"
+					],
+					"port": "8000",
+					"path": [
+						"api",
+						"driver",
+						"current",
+						":loadsheet_id",
+						"update",
+						""
+					],
+					"variable": [
+						{
+							"key": "loadsheet_id",
+							"value": "000002"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "task info upadate",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzU2OTMxMzA1LCJpYXQiOjE3NTY2NzIxMDUsImp0aSI6ImNjMzc4Mzc5NjhlZDQ2NjI4NTU2ODZkZjA5ZGFlOWVkIiwidXNlcl9pZCI6IjIifQ.FQ8Z3iA7L54Tjrc8xkWbTp-9pU9pUrFms-uZ72ITa6Q",
+							"type": "string"
+						}
+					]
+				},
+				"method": "PATCH",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"customer_name\": \"Jane Smith\",\r\n  \"customer_phone\": \"+1555123456\",\r\n  \"from_location\": \"Main Distribution Center\",\r\n  \"to_location\": \"Office Building - Rear Entrance\",\r\n  \"blanket\": 4,\r\n  \"customer_balance\": 75.50\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://127.0.0.1:8000/api/driver/current/tasks/:task_id/",
+					"protocol": "http",
+					"host": [
+						"127",
+						"0",
+						"0",
+						"1"
+					],
+					"port": "8000",
+					"path": [
+						"api",
+						"driver",
+						"current",
+						"tasks",
+						":task_id",
+						""
+					],
+					"variable": [
+						{
+							"key": "task_id",
+							"value": ""
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Loadsheet History",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzU2ODYxNzQzLCJpYXQiOjE3NTY2MDI1NDMsImp0aSI6IjU3YjQ3NWUwMWI4MDQzZTliNDNlYzFiYTMxMzhjYjk1IiwidXNlcl9pZCI6IjIifQ.7B_WfsS3Ob9HLJL2Q0W_nO7TMNpfislutQmWx5Xpw5E",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"email\": \"driver2@gmail.com\",\r\n  \"password\": \"#jvai2025\"\r\n}"
+				},
+				"url": {
+					"raw": "http://127.0.0.1:8000/api/driver/history/",
+					"protocol": "http",
+					"host": [
+						"127",
+						"0",
+						"0",
+						"1"
+					],
+					"port": "8000",
+					"path": [
+						"api",
+						"driver",
+						"history",
+						""
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Specific Loadsheet History",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzU3MjY2MTA1LCJpYXQiOjE3NTcwMDY5MDUsImp0aSI6ImE3NTI4NzUxN2EzNzRjYzRiNmIzZDU3ODdmZTQ4Y2M1IiwidXNlcl9pZCI6IjMifQ.Ss5tbBBOkdZienTtVwgltFgzeXfQ-LI32KBbZaTMMcE",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://127.0.0.1:8000/api/driver/history/:loadsheet_id/",
+					"protocol": "http",
+					"host": [
+						"127",
+						"0",
+						"0",
+						"1"
+					],
+					"port": "8000",
+					"path": [
+						"api",
+						"driver",
+						"history",
+						":loadsheet_id",
+						""
+					],
+					"variable": [
+						{
+							"key": "loadsheet_id",
+							"value": "000002"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Tracking",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": []
+				},
+				"url": {
+					"raw": "http://127.0.0.1:8000/api/tracking/search/?job_id=job117",
+					"protocol": "http",
+					"host": [
+						"127",
+						"0",
+						"0",
+						"1"
+					],
+					"port": "8000",
+					"path": [
+						"api",
+						"tracking",
+						"search",
+						""
+					],
+					"query": [
+						{
+							"key": "job_id",
+							"value": "job117"
+						}
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}
