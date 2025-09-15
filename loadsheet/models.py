@@ -25,7 +25,7 @@ class LoadSheetHeader(models.Model):
     company_address = models.TextField(blank=True)
     warehouse_address = models.TextField(blank=True)
     driver_name = models.CharField(max_length=100, blank=True)
-    driver_phone = models.CharField(max_length=17, blank=True)
+    driver_phone = models.CharField(max_length=17, blank=True, null=True)
     
     # Required fields
     date = models.DateField()
