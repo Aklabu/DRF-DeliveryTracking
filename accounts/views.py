@@ -46,7 +46,7 @@ class DriverRegistrationView(APIView):
         if serializer.is_valid():
             user = serializer.save()
             return APIResponse.success(
-                "Driver registered successfully. Please wait for admin approval.",
+                "Driver registered successfully.",
                 {"user_id": user.id},
                 status.HTTP_201_CREATED
             )
