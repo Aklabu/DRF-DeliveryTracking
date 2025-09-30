@@ -170,6 +170,7 @@
       <span><b>Driver Phone: </b>{{ loadsheet.driver_phone }}</span>
     </div>
     <div class="top-info">
+      <span><b>Load Sheet ID:</b> {{ loadsheet.loadsheet_id }}</span>
       <span><b>Date:</b> {{ loadsheet.date }}</span>
       <span><b>Inventory Check:</b> {% if loadsheet.inventory_check %}Yes{% else %}No{% endif %}</span>
     </div>
@@ -215,6 +216,7 @@
       <div><b>Transportation cost: </b>  {% if footer.transportation_cost %} {{ footer.transportation_cost }}{% endif %}</div>
       <div><b>Total to collect: </b>  {% if footer.total_to_collect %} {{ footer.total_to_collect }}{% endif %}</div>
       <div><b>Total due to carrier: </b>  {% if footer.due_to_carrier %} {{ footer.due_to_carrier }}{% endif %}</div>
+      <div><b>Total blankets: </b>  {% if footer.total_blankets %} {{ footer.total_blankets }}{% endif %}</div>
       <div><b>Remarks: </b>  {{ footer.remarks|default_if_none:"" }}</div>
     </div>
 

@@ -29,7 +29,7 @@ class LoadSheetFooterSerializer(serializers.ModelSerializer):
     class Meta:
         model = LoadSheetFooter
         fields = '__all__'
-        read_only_fields = ['total_to_collect']
+        read_only_fields = ['total_to_collect', 'total_blankets']  # Added total_blankets
 
 
 class LoadSheetHeaderSerializer(serializers.ModelSerializer):
@@ -52,7 +52,7 @@ class LoadSheetHeaderSerializer(serializers.ModelSerializer):
     class Meta:
         model = LoadSheetHeader
         fields = '__all__'
-        read_only_fields = ['loadsheet_id', 'company_name', 'company_address', 
+        read_only_fields = ['company_name', 'company_address', 
                            'warehouse_address', 'driver_name', 'driver_phone', 
                            'loadsheet_status']
 
