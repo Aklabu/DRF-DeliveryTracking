@@ -68,3 +68,30 @@ class LoadSheetDetailSerializer(serializers.ModelSerializer):
     class Meta:
         model = LoadSheetHeader
         fields = '__all__'
+
+
+class DriverLoadSheetUpdateSerializer(serializers.ModelSerializer):
+    """Serializer for driver updates to load sheet"""
+    additional_cost = serializers.FloatField(write_only=True, required=False)
+    
+    class Meta:
+        model = LoadSheetHeader
+        fields = ['inventory_check', 'remarks', 'additional_cost']
+    
+    def update(self, instance, validated_data):
+        additional_cost = validated_data.pop('additional_cost', None)
+        
+        # Update header fields
+        instance = super().update(instance, validated_data)
+        
+        # Update footer if additional_cost provided
+        if additional_cost is not None:
+            try:
+                footer = instance.footer
+                footer.additional_cost = additional_cost
+                footer.save()
+                instance.update_footer_calculations()
+            except LoadSheetFooter.DoesNotExist:
+                pass
+        
+        return instance
