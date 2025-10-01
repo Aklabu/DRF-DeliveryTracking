@@ -73,25 +73,35 @@ class LoadSheetDetailSerializer(serializers.ModelSerializer):
 class DriverLoadSheetUpdateSerializer(serializers.ModelSerializer):
     """Serializer for driver updates to load sheet"""
     additional_cost = serializers.FloatField(write_only=True, required=False)
+    remarks = serializers.CharField(write_only=True, required=False, allow_blank=True, allow_null=True)
     
     class Meta:
         model = LoadSheetHeader
-        fields = ['inventory_check', 'remarks', 'additional_cost']
+        fields = ['inventory_check', 'additional_cost', 'remarks']  # Include all declared fields
     
     def update(self, instance, validated_data):
         additional_cost = validated_data.pop('additional_cost', None)
+        remarks = validated_data.pop('remarks', None)
         
-        # Update header fields
-        instance = super().update(instance, validated_data)
+        # Update header fields (only inventory_check exists on LoadSheetHeader)
+        instance.inventory_check = validated_data.get('inventory_check', instance.inventory_check)
+        instance.save()
         
-        # Update footer if additional_cost provided
-        if additional_cost is not None:
-            try:
-                footer = instance.footer
+        # Update or create footer
+        try:
+            footer = instance.footer
+            if additional_cost is not None:
                 footer.additional_cost = additional_cost
-                footer.save()
-                instance.update_footer_calculations()
-            except LoadSheetFooter.DoesNotExist:
-                pass
+            if remarks is not None:
+                footer.remarks = remarks
+            footer.save()
+            instance.update_footer_calculations()
+        except LoadSheetFooter.DoesNotExist:
+            # Create footer if it doesn't exist
+            LoadSheetFooter.objects.create(
+                loadsheet=instance,
+                additional_cost=additional_cost or 0.0,
+                remarks=remarks or ''
+            )
         
         return instance
