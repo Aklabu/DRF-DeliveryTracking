@@ -23,7 +23,7 @@ class CurrentOrdersView(APIView):
     def get(self, request):
         """Get current orders for the driver"""
         if not request.user.is_driver:
-            return APIResponse.error("Access denied. Drivers only.", status=status.HTTP_403_FORBIDDEN)
+            return APIResponse.error("Access denied. Drivers only.", status_code=status.HTTP_403_FORBIDDEN)
             
         orders = LoadSheetHeader.objects.filter(
             driver=request.user,
@@ -53,7 +53,7 @@ class CurrentOrderDetailView(APIView):
     permission_classes = [IsAuthenticated]
     
     def get_object(self, loadsheet_id):
-        """Get load sheet object or return 404"""
+        """Get load sheet object or return None"""
         try:
             return LoadSheetHeader.objects.select_related(
                 'company', 'warehouse', 'driver', 'footer'
@@ -64,16 +64,16 @@ class CurrentOrderDetailView(APIView):
     def get(self, request, loadsheet_id):
         """Get order details"""
         if not request.user.is_driver:
-            return APIResponse.error("Access denied. Drivers only.", status=status.HTTP_403_FORBIDDEN)
+            return APIResponse.error("Access denied. Drivers only.", status_code=status.HTTP_403_FORBIDDEN)
             
         order = self.get_object(loadsheet_id)
         if not order:
-            return APIResponse.error("Order not found", status=status.HTTP_404_NOT_FOUND)
+            return APIResponse.error("Order not found", status_code=status.HTTP_404_NOT_FOUND)
             
         # Check if the order belongs to the current driver
         if order.driver != request.user:
             return APIResponse.error("Access denied. This order doesn't belong to you.", 
-                                   status=status.HTTP_403_FORBIDDEN)
+                                   status_code=status.HTTP_403_FORBIDDEN)
             
         serializer = LoadSheetDetailSerializer(order)
         return APIResponse.success("Order details retrieved successfully", serializer.data)
@@ -84,55 +84,39 @@ class UpdateCurrentOrderView(APIView):
     permission_classes = [IsAuthenticated]
     
     def get_object(self, loadsheet_id):
-        """Get load sheet object or return 404"""
+        """Get load sheet object or return None"""
         try:
             return LoadSheetHeader.objects.get(loadsheet_id=loadsheet_id)
         except LoadSheetHeader.DoesNotExist:
             return None
     
     def patch(self, request, loadsheet_id):
-    	"""Update order details"""
-    	if not request.user.is_driver:
-            return APIResponse.error("Access denied. Drivers only.", status=status.HTTP_403_FORBIDDEN)
+        """Update order details"""
+        if not request.user.is_driver:
+            return APIResponse.error("Access denied. Drivers only.", status_code=status.HTTP_403_FORBIDDEN)
         
-<<<<<<< HEAD
-    	order = self.get_object(loadsheet_id)
-    	if not order:
-            return APIResponse.error("Order not found", status=status.HTTP_404_NOT_FOUND)
-        
-    	# Check if the order belongs to the current driver
-    	if order.driver != request.user:
-            return APIResponse.error("Access denied. This order doesn't belong to you.", 
-                               status=status.HTTP_403_FORBIDDEN)
-        
-    	serializer = DriverLoadSheetUpdateSerializer(order, data=request.data, partial=True)
-    	if serializer.is_valid():
-            serializer.save()
-            return APIResponse.success("Order updated successfully", LoadSheetDetailSerializer(order).data)
-    	return APIResponse.error("Order update failed", serializer.errors)
-=======
         order = self.get_object(loadsheet_id)
         if not order:
-            return APIResponse.error("Order not found", status=status.HTTP_404_NOT_FOUND)
-            
+            return APIResponse.error("Order not found", status_code=status.HTTP_404_NOT_FOUND)
+        
         # Check if the order belongs to the current driver
         if order.driver != request.user:
             return APIResponse.error("Access denied. This order doesn't belong to you.", 
-                                status=status.HTTP_403_FORBIDDEN)
-            
+                                   status_code=status.HTTP_403_FORBIDDEN)
+        
         serializer = DriverLoadSheetUpdateSerializer(order, data=request.data, partial=True)
         if serializer.is_valid():
             serializer.save()
             return APIResponse.success("Order updated successfully", LoadSheetDetailSerializer(order).data)
         return APIResponse.error("Order update failed", serializer.errors)
->>>>>>> 442a021afc08b3a9afac26bb55d14807aa9c84ed
+
 
 class AddTaskView(APIView):
     """View for adding a new task to a load sheet"""
     permission_classes = [IsAuthenticated]
     
     def get_loadsheet(self, loadsheet_id):
-        """Get load sheet object or return 404"""
+        """Get load sheet object or return None"""
         try:
             return LoadSheetHeader.objects.get(loadsheet_id=loadsheet_id)
         except LoadSheetHeader.DoesNotExist:
@@ -141,21 +125,21 @@ class AddTaskView(APIView):
     def post(self, request, loadsheet_id):
         """Add a new task"""
         if not request.user.is_driver:
-            return APIResponse.error("Access denied. Drivers only.", status=status.HTTP_403_FORBIDDEN)
+            return APIResponse.error("Access denied. Drivers only.", status_code=status.HTTP_403_FORBIDDEN)
             
         loadsheet = self.get_loadsheet(loadsheet_id)
         if not loadsheet:
-            return APIResponse.error("Load sheet not found", status=status.HTTP_404_NOT_FOUND)
+            return APIResponse.error("Load sheet not found", status_code=status.HTTP_404_NOT_FOUND)
             
         # Check if the load sheet belongs to the current driver
         if loadsheet.driver != request.user:
             return APIResponse.error("Access denied. This load sheet doesn't belong to you.", 
-                                   status=status.HTTP_403_FORBIDDEN)
+                                   status_code=status.HTTP_403_FORBIDDEN)
         
         # Check if load sheet is completed
         if loadsheet.loadsheet_status:
             return APIResponse.error("Cannot add tasks to a completed load sheet", 
-                                   status=status.HTTP_400_BAD_REQUEST)
+                                   status_code=status.HTTP_400_BAD_REQUEST)
             
         serializer = LoadSheetTaskSerializer(data=request.data, context={'loadsheet': loadsheet})
         if serializer.is_valid():
@@ -173,7 +157,7 @@ class UpdateTaskView(APIView):
     permission_classes = [IsAuthenticated]
     
     def get_task(self, task_id):
-        """Get task object or return 404"""
+        """Get task object or return None"""
         try:
             return LoadSheetTask.objects.select_related('loadsheet').get(pk=task_id)
         except LoadSheetTask.DoesNotExist:
@@ -182,16 +166,16 @@ class UpdateTaskView(APIView):
     def patch(self, request, task_id):
         """Update task details"""
         if not request.user.is_driver:
-            return APIResponse.error("Access denied. Drivers only.", status=status.HTTP_403_FORBIDDEN)
+            return APIResponse.error("Access denied. Drivers only.", status_code=status.HTTP_403_FORBIDDEN)
             
         task = self.get_task(task_id)
         if not task:
-            return APIResponse.error("Task not found", status=status.HTTP_404_NOT_FOUND)
+            return APIResponse.error("Task not found", status_code=status.HTTP_404_NOT_FOUND)
             
         # Check if the task belongs to the current driver
         if task.loadsheet.driver != request.user:
             return APIResponse.error("Access denied. This task doesn't belong to you.", 
-                                   status=status.HTTP_403_FORBIDDEN)
+                                   status_code=status.HTTP_403_FORBIDDEN)
             
         serializer = LoadSheetTaskSerializer(task, data=request.data, partial=True)
         if serializer.is_valid():
@@ -205,7 +189,7 @@ class UpdateTaskStatusView(APIView):
     permission_classes = [IsAuthenticated]
     
     def get_task(self, task_id):
-        """Get task object or return 404"""
+        """Get task object or return None"""
         try:
             return LoadSheetTask.objects.select_related('loadsheet').get(pk=task_id)
         except LoadSheetTask.DoesNotExist:
@@ -214,21 +198,21 @@ class UpdateTaskStatusView(APIView):
     def patch(self, request, task_id):
         """Update task status"""
         if not request.user.is_driver:
-            return APIResponse.error("Access denied. Drivers only.", status=status.HTTP_403_FORBIDDEN)
+            return APIResponse.error("Access denied. Drivers only.", status_code=status.HTTP_403_FORBIDDEN)
             
         task = self.get_task(task_id)
         if not task:
-            return APIResponse.error("Task not found", status=status.HTTP_404_NOT_FOUND)
+            return APIResponse.error("Task not found", status_code=status.HTTP_404_NOT_FOUND)
             
         # Check if the task belongs to the current driver
         if task.loadsheet.driver != request.user:
             return APIResponse.error("Access denied. This task doesn't belong to you.", 
-                                   status=status.HTTP_403_FORBIDDEN)
+                                   status_code=status.HTTP_403_FORBIDDEN)
             
         # Only allow updating the status field
         new_status = request.data.get('status')
         if not new_status or new_status not in dict(LoadSheetTask.STATUS_CHOICES).keys():
-            return APIResponse.error("Invalid status value", status=status.HTTP_400_BAD_REQUEST)
+            return APIResponse.error("Invalid status value", status_code=status.HTTP_400_BAD_REQUEST)
             
         task.status = new_status
         task.save()
@@ -244,7 +228,7 @@ class OrderHistoryView(APIView):
     def get(self, request):
         """Get order history for the driver"""
         if not request.user.is_driver:
-            return APIResponse.error("Access denied. Drivers only.", status=status.HTTP_403_FORBIDDEN)
+            return APIResponse.error("Access denied. Drivers only.", status_code=status.HTTP_403_FORBIDDEN)
             
         orders = LoadSheetHeader.objects.filter(
             driver=request.user,
@@ -274,7 +258,7 @@ class OrderHistoryDetailView(APIView):
     permission_classes = [IsAuthenticated]
     
     def get_object(self, loadsheet_id):
-        """Get load sheet object or return 404"""
+        """Get load sheet object or return None"""
         try:
             return LoadSheetHeader.objects.select_related(
                 'company', 'warehouse', 'driver', 'footer'
@@ -285,21 +269,21 @@ class OrderHistoryDetailView(APIView):
     def get(self, request, loadsheet_id):
         """Get order history details"""
         if not request.user.is_driver:
-            return APIResponse.error("Access denied. Drivers only.", status=status.HTTP_403_FORBIDDEN)
+            return APIResponse.error("Access denied. Drivers only.", status_code=status.HTTP_403_FORBIDDEN)
             
         order = self.get_object(loadsheet_id)
         if not order:
-            return APIResponse.error("Order not found", status=status.HTTP_404_NOT_FOUND)
+            return APIResponse.error("Order not found", status_code=status.HTTP_404_NOT_FOUND)
             
         # Check if the order belongs to the current driver
         if order.driver != request.user:
             return APIResponse.error("Access denied. This order doesn't belong to you.", 
-                                   status=status.HTTP_403_FORBIDDEN)
+                                   status_code=status.HTTP_403_FORBIDDEN)
             
         # Only allow viewing completed orders
         if not order.loadsheet_status:
             return APIResponse.error("This order is not yet completed", 
-                                   status=status.HTTP_400_BAD_REQUEST)
+                                   status_code=status.HTTP_400_BAD_REQUEST)
             
         serializer = LoadSheetDetailSerializer(order)
         return APIResponse.success("Order history details retrieved successfully", serializer.data)

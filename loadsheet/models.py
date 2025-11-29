@@ -110,8 +110,7 @@ class LoadSheetTask(models.Model):
     
     STATUS_CHOICES = (
         ('not_picked', 'Not Picked'),
-        ('picked', 'Picked'),
-        ('trip_start', 'Trip Start'),
+        ('in_transit', 'In Transit'),
         ('complete', 'Complete'),
     )
     
@@ -168,8 +167,8 @@ class LoadSheetTask(models.Model):
         self.loadsheet.update_footer_calculations()
     
     class Meta:
-        verbose_name = "Task"
-        verbose_name_plural = "Tasks"
+        verbose_name = "Job"
+        verbose_name_plural = "Task List"
     
     def __str__(self):
         return self.job_id if self.job_id else f"Task ({self.task_id})"

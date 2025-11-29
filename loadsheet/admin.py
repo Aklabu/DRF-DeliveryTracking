@@ -9,8 +9,8 @@ class LoadSheetTaskInline(admin.StackedInline):
     model = LoadSheetTask
     extra = 1
     readonly_fields = ('total', 'task_id')
-    verbose_name = "Job ID"
-    verbose_name_plural = "Job ID"
+    verbose_name = "Job"
+    verbose_name_plural = "Job List"
 
 
 class LoadSheetFooterInline(admin.StackedInline):
