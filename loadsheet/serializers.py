@@ -104,4 +104,8 @@ class DriverLoadSheetUpdateSerializer(serializers.ModelSerializer):
                 remarks=remarks or ''
             )
         
+<<<<<<< HEAD
         return instance
+=======
+        return instance
+>>>>>>> 442a021afc08b3a9afac26bb55d14807aa9c84ed

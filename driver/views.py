@@ -95,6 +95,7 @@ class UpdateCurrentOrderView(APIView):
     	if not request.user.is_driver:
             return APIResponse.error("Access denied. Drivers only.", status=status.HTTP_403_FORBIDDEN)
         
+<<<<<<< HEAD
     	order = self.get_object(loadsheet_id)
     	if not order:
             return APIResponse.error("Order not found", status=status.HTTP_404_NOT_FOUND)
@@ -109,7 +110,22 @@ class UpdateCurrentOrderView(APIView):
             serializer.save()
             return APIResponse.success("Order updated successfully", LoadSheetDetailSerializer(order).data)
     	return APIResponse.error("Order update failed", serializer.errors)
-
+=======
+        order = self.get_object(loadsheet_id)
+        if not order:
+            return APIResponse.error("Order not found", status=status.HTTP_404_NOT_FOUND)
+            
+        # Check if the order belongs to the current driver
+        if order.driver != request.user:
+            return APIResponse.error("Access denied. This order doesn't belong to you.", 
+                                status=status.HTTP_403_FORBIDDEN)
+            
+        serializer = DriverLoadSheetUpdateSerializer(order, data=request.data, partial=True)
+        if serializer.is_valid():
+            serializer.save()
+            return APIResponse.success("Order updated successfully", LoadSheetDetailSerializer(order).data)
+        return APIResponse.error("Order update failed", serializer.errors)
+>>>>>>> 442a021afc08b3a9afac26bb55d14807aa9c84ed
 
 class AddTaskView(APIView):
     """View for adding a new task to a load sheet"""

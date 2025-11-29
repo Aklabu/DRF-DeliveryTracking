@@ -83,7 +83,11 @@ class LoginSerializer(serializers.Serializer):
                 raise serializers.ValidationError('Invalid credentials')
             
             if not user.is_approved:
+<<<<<<< HEAD
                 raise serializers.ValidationError('Nedd account approval')
+=======
+                raise serializers.ValidationError('Need Account Approval')
+>>>>>>> 442a021afc08b3a9afac26bb55d14807aa9c84ed
                 
             attrs['user'] = user
             return attrs
