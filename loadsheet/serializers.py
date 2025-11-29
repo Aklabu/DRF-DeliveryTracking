@@ -29,7 +29,7 @@ class LoadSheetFooterSerializer(serializers.ModelSerializer):
     class Meta:
         model = LoadSheetFooter
         fields = '__all__'
-        read_only_fields = ['total_to_collect']
+        read_only_fields = ['total_to_collect', 'total_blankets']  # Added total_blankets
 
 
 class LoadSheetHeaderSerializer(serializers.ModelSerializer):
@@ -52,7 +52,7 @@ class LoadSheetHeaderSerializer(serializers.ModelSerializer):
     class Meta:
         model = LoadSheetHeader
         fields = '__all__'
-        read_only_fields = ['loadsheet_id', 'company_name', 'company_address', 
+        read_only_fields = ['company_name', 'company_address', 
                            'warehouse_address', 'driver_name', 'driver_phone', 
                            'loadsheet_status']
 
@@ -68,3 +68,40 @@ class LoadSheetDetailSerializer(serializers.ModelSerializer):
     class Meta:
         model = LoadSheetHeader
         fields = '__all__'
+
+
+class DriverLoadSheetUpdateSerializer(serializers.ModelSerializer):
+    """Serializer for driver updates to load sheet"""
+    additional_cost = serializers.FloatField(write_only=True, required=False)
+    remarks = serializers.CharField(write_only=True, required=False, allow_blank=True, allow_null=True)
+    
+    class Meta:
+        model = LoadSheetHeader
+        fields = ['inventory_check', 'additional_cost', 'remarks']  # Include all declared fields
+    
+    def update(self, instance, validated_data):
+        additional_cost = validated_data.pop('additional_cost', None)
+        remarks = validated_data.pop('remarks', None)
+        
+        # Update header fields (only inventory_check exists on LoadSheetHeader)
+        instance.inventory_check = validated_data.get('inventory_check', instance.inventory_check)
+        instance.save()
+        
+        # Update or create footer
+        try:
+            footer = instance.footer
+            if additional_cost is not None:
+                footer.additional_cost = additional_cost
+            if remarks is not None:
+                footer.remarks = remarks
+            footer.save()
+            instance.update_footer_calculations()
+        except LoadSheetFooter.DoesNotExist:
+            # Create footer if it doesn't exist
+            LoadSheetFooter.objects.create(
+                loadsheet=instance,
+                additional_cost=additional_cost or 0.0,
+                remarks=remarks or ''
+            )
+        
+        return instance

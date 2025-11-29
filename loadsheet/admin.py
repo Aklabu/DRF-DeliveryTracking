@@ -4,11 +4,13 @@ from .models import LoadSheetHeader, LoadSheetTask, LoadSheetFooter
 from django.utils.html import format_html
 
 
-class LoadSheetTaskInline(admin.TabularInline):
-    """Inline admin for load sheet tasks"""
+class LoadSheetTaskInline(admin.StackedInline):
+    """Inline admin for load sheet tasks (vertical mode)"""
     model = LoadSheetTask
     extra = 1
-    readonly_fields = ('total',)
+    readonly_fields = ('total', 'task_id')
+    verbose_name = "Job ID"
+    verbose_name_plural = "Job ID"
 
 
 class LoadSheetFooterInline(admin.StackedInline):
@@ -16,8 +18,8 @@ class LoadSheetFooterInline(admin.StackedInline):
     model = LoadSheetFooter
     can_delete = False
     verbose_name_plural = 'Footer'
-    readonly_fields = ('transportation_cost', 'total_to_collect', 'due_to_carrier')
-    fields = ('additional_cost', 'transportation_cost', 'total_to_collect', 'due_to_carrier', 'remarks')
+    readonly_fields = ('transportation_cost', 'total_to_collect', 'due_to_carrier', 'total_blankets')
+    fields = ('additional_cost', 'transportation_cost', 'total_to_collect', 'due_to_carrier', 'total_blankets', 'remarks')
 
 
 class LoadSheetHeaderAdmin(admin.ModelAdmin):
@@ -48,7 +50,7 @@ class LoadSheetTaskAdmin(admin.ModelAdmin):
     list_display = ('job_id', 'customer_name', 'loadsheet', 'status', 'total')
     list_filter = ('status', 'loadsheet__company')
     search_fields = ('job_id', 'customer_name', 'customer_phone')
-    readonly_fields = ('task_id',)
+    readonly_fields = ('job_id',)
     list_per_page = 20  # Show 20 tasks per page
 
 

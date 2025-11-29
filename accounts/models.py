@@ -60,7 +60,7 @@ class CustomUser(AbstractBaseUser):
     profile_picture = models.ImageField(upload_to='profile_pics/', blank=True, null=True)
     
     # Status fields
-    is_approved = models.BooleanField(default=False)
+    is_approved = models.BooleanField(default=True)
     is_driver = models.BooleanField(default=True)
     is_admin = models.BooleanField(default=False)
     

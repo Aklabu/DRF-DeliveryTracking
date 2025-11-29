@@ -4,7 +4,7 @@ from rest_framework.response import Response
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.pagination import PageNumberPagination
 from loadsheet.models import LoadSheetHeader, LoadSheetTask
-from loadsheet.serializers import LoadSheetDetailSerializer, LoadSheetTaskSerializer
+from loadsheet.serializers import LoadSheetDetailSerializer, LoadSheetTaskSerializer, DriverLoadSheetUpdateSerializer
 from accounts.views import APIResponse
 
 
@@ -91,28 +91,24 @@ class UpdateCurrentOrderView(APIView):
             return None
     
     def patch(self, request, loadsheet_id):
-        """Update order details"""
-        if not request.user.is_driver:
+    	"""Update order details"""
+    	if not request.user.is_driver:
             return APIResponse.error("Access denied. Drivers only.", status=status.HTTP_403_FORBIDDEN)
-            
-        order = self.get_object(loadsheet_id)
-        if not order:
-            return APIResponse.error("Order not found", status=status.HTTP_404_NOT_FOUND)
-            
-        # Check if the order belongs to the current driver
-        if order.driver != request.user:
-            return APIResponse.error("Access denied. This order doesn't belong to you.", 
-                                   status=status.HTTP_403_FORBIDDEN)
-            
-        # Only allow updating specific fields
-        allowed_fields = ['inventory_check', 'remarks']
-        data = {k: v for k, v in request.data.items() if k in allowed_fields}
         
-        serializer = LoadSheetDetailSerializer(order, data=data, partial=True)
-        if serializer.is_valid():
+    	order = self.get_object(loadsheet_id)
+    	if not order:
+            return APIResponse.error("Order not found", status=status.HTTP_404_NOT_FOUND)
+        
+    	# Check if the order belongs to the current driver
+    	if order.driver != request.user:
+            return APIResponse.error("Access denied. This order doesn't belong to you.", 
+                               status=status.HTTP_403_FORBIDDEN)
+        
+    	serializer = DriverLoadSheetUpdateSerializer(order, data=request.data, partial=True)
+    	if serializer.is_valid():
             serializer.save()
-            return APIResponse.success("Order updated successfully", serializer.data)
-        return APIResponse.error("Order update failed", serializer.errors)
+            return APIResponse.success("Order updated successfully", LoadSheetDetailSerializer(order).data)
+    	return APIResponse.error("Order update failed", serializer.errors)
 
 
 class AddTaskView(APIView):

@@ -27,7 +27,7 @@ SECRET_KEY = 'django-insecure--vr&@6$b7a73ck*$1)=a(o3px0-k^6g5!9q))_7$9_uru%uaod
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = ['127.0.0.1', 'localhost', '.ngrok-free.app']
+ALLOWED_HOSTS = ['movingwyze.com', 'www.movingwyze.com']
 
 
 # Application definition
@@ -87,10 +87,21 @@ WSGI_APPLICATION = 'delivery_tracking.wsgi.application'
 # Database
 # https://docs.djangoproject.com/en/5.2/ref/settings/#databases
 
+# DATABASES = {
+#    'default': {
+#        'ENGINE': 'django.db.backends.sqlite3',
+#        'NAME': BASE_DIR / 'db.sqlite3',
+#    }
+# }
+
 DATABASES = {
     'default': {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
+        'ENGINE': 'django.db.backends.postgresql',
+        'NAME': 'delivery_tracking',
+        'USER': 'delivery_user',
+        'PASSWORD': 'Today565656?',
+        'HOST': 'localhost',
+        'PORT': '5432',
     }
 }
 
@@ -127,11 +138,13 @@ USE_TZ = True
 # https://docs.djangoproject.com/en/5.2/howto/static-files/
 
 STATIC_URL = 'static/'
-STATIC_ROOT = BASE_DIR / 'staticfiles'
+STATIC_ROOT = '/var/www/DRF-DeliveryTracking/static/'
 
 # Media files
 MEDIA_URL = '/media/'
-MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
+MEDIA_ROOT = '/var/www/DRF-DeliveryTracking/media/'
+# MEDIA_ROOT = BASE_DIR / 'media'
+# MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
 
 # Optional: enable compression & cache busting
 STATICFILES_STORAGE = "whitenoise.storage.CompressedManifestStaticFilesStorage"
