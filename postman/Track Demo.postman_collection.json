@@ -1,0 +1,786 @@
+{
+	"info": {
+		"_postman_id": "4d40c291-fa12-45bc-9c90-0f5efd44a023",
+		"name": "Track Demo",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "46563624",
+		"_collection_link": "https://speeding-capsule-2516361.postman.co/workspace/a0a19072-c1cd-4710-8246-bf2baee24940/collection/46563624-4d40c291-fa12-45bc-9c90-0f5efd44a023?action=share&source=collection_link&creator=46563624"
+	},
+	"item": [
+		{
+			"name": "accounts",
+			"item": [
+				{
+					"name": "register",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "email",
+									"value": "driver@gmail.com",
+									"type": "text"
+								},
+								{
+									"key": "password",
+									"value": "#jvai2025",
+									"type": "text"
+								},
+								{
+									"key": "confirm_password",
+									"value": "#jvai2025",
+									"type": "text"
+								},
+								{
+									"key": "full_name",
+									"value": "Labu",
+									"type": "text"
+								},
+								{
+									"key": "birth_date",
+									"value": "2000-01-01",
+									"type": "text"
+								},
+								{
+									"key": "gender",
+									"value": "male",
+									"type": "text"
+								},
+								{
+									"key": "address",
+									"value": "Dhaka",
+									"type": "text"
+								},
+								{
+									"key": "phone_number",
+									"value": "01788000412",
+									"type": "text"
+								},
+								{
+									"key": "national_id",
+									"value": "3758620102",
+									"type": "text"
+								},
+								{
+									"key": "license_number",
+									"value": "987654321",
+									"type": "text"
+								},
+								{
+									"key": "vehicle_number",
+									"value": "123",
+									"type": "text"
+								},
+								{
+									"key": "additional_info",
+									"value": "For emergency contact - 017",
+									"type": "text"
+								},
+								{
+									"key": "profile_picture",
+									"type": "file",
+									"src": "/C:/Users/mdjon/Pictures/New folder/premium_photo-1689568126014-06fea9d5d341.jpg"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{base_url}}/api/accounts/register/",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"accounts",
+								"register",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "login",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"email\": \"driver@gmail.com\",\r\n  \"password\": \"#jvai2025\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/accounts/login/",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"accounts",
+								"login",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "logout",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{access_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"refresh\": \"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc1NzQ1NjEyMSwiaWF0IjoxNzU2NTkyMTIxLCJqdGkiOiIwZGE3YTg4ZTdkOTQ0M2MzYTUxNDcwYTIwZGZkOWQwZiIsInVzZXJfaWQiOiIzIn0.sPbRCo0MQ30GmePy8__wCFy-0XigWsycQsouxII-Y9w\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/accounts/logout/",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"accounts",
+								"logout",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "password change",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{access_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"old_password\": \"#jvai2025\",\r\n  \"new_password\": \"@jvai2025\",\r\n  \"confirm_password\": \"@jvai2025\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/accounts/password/change/",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"accounts",
+								"password",
+								"change",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "password forgot",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{access_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"email\": \"driver2@gmail.com\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/accounts/password/forgot/",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"accounts",
+								"password",
+								"forgot",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "password reset",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"email\": \"driver@gmail.com\",\r\n  \"otp\": \"1977\",\r\n  \"new_password\": \"#jvai2025\",\r\n  \"confirm_password\": \"#jvai2025\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/accounts/password/reset/",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"accounts",
+								"password",
+								"reset",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "profile",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{access_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/accounts/profile/",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"accounts",
+								"profile",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "update profile",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{access_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PATCH",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "email",
+									"value": "driver1@gmail.com",
+									"type": "text"
+								},
+								{
+									"key": "full_name",
+									"value": "Mr. Heavy",
+									"type": "text"
+								},
+								{
+									"key": "birth_date",
+									"value": "1998-07-06",
+									"type": "text"
+								},
+								{
+									"key": "gender",
+									"value": "male",
+									"type": "text"
+								},
+								{
+									"key": "address",
+									"value": "Mohammadpur",
+									"type": "text"
+								},
+								{
+									"key": "phone_no",
+									"value": "01755225522",
+									"type": "text"
+								},
+								{
+									"key": "national_id",
+									"value": "123",
+									"type": "text"
+								},
+								{
+									"key": "license_number",
+									"value": "456",
+									"type": "text"
+								},
+								{
+									"key": "vehicle_number",
+									"value": "789",
+									"type": "text"
+								},
+								{
+									"key": "additional_info",
+									"value": "Contact - 789",
+									"type": "text"
+								},
+								{
+									"key": "profile_picture",
+									"type": "file",
+									"src": []
+								}
+							]
+						},
+						"url": {
+							"raw": "{{base_url}}/api/accounts/profile/",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"accounts",
+								"profile",
+								""
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "loadsheet",
+			"item": [
+				{
+					"name": "current loadsheets",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{access_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://127.0.0.1:8000/api/driver/current/",
+							"protocol": "http",
+							"host": [
+								"127",
+								"0",
+								"0",
+								"1"
+							],
+							"port": "8000",
+							"path": [
+								"api",
+								"driver",
+								"current",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "specific loadsheet",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{access_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/driver/current/:loadsheet_id/",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"driver",
+								"current",
+								":loadsheet_id",
+								""
+							],
+							"variable": [
+								{
+									"key": "loadsheet_id",
+									"value": "000001"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "specific loadsheet add tasks",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{access_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"customer_name\": \"John\",\r\n  \"customer_phone\": \"+1234567890\",\r\n  \"customer_email\": \"john@example.com\",\r\n  \"customer_address\": \"123 Main Street, City, State\",\r\n  \"job_id\": \"job01\",\r\n  \"from_location\": \"Warehouse A\",\r\n  \"to_location\": \"Customer Location\",\r\n  \"cubic_feet\": 15.5,\r\n  \"price_per_cubic_feet\": 2.75,\r\n  \"blanket\": 3,\r\n  \"customer_balance\": 42.63\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/driver/current/:loadsheet_id/tasks/",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"driver",
+								"current",
+								":loadsheet_id",
+								"tasks",
+								""
+							],
+							"variable": [
+								{
+									"key": "loadsheet_id",
+									"value": "000001"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "loadsheet update",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{access_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PATCH",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"inventory_check\": true,\r\n  \"remarks\": \"All items verified and loaded properly\",\r\n  \"additional_cost\": 1500.0\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/driver/current/:loadsheet_id/update/",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"driver",
+								"current",
+								":loadsheet_id",
+								"update",
+								""
+							],
+							"variable": [
+								{
+									"key": "loadsheet_id",
+									"value": "LD1"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "task info upadate",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{access_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PATCH",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"customer_name\": \"Jane Smith\",\r\n  \"customer_phone\": \"+1555123456\",\r\n  \"from_location\": \"Main Distribution Center\",\r\n  \"to_location\": \"Office Building - Rear Entrance\",\r\n  \"blanket\": 4,\r\n  \"customer_balance\": 75.50\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/driver/current/tasks/:task_id/",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"driver",
+								"current",
+								"tasks",
+								":task_id",
+								""
+							],
+							"variable": [
+								{
+									"key": "task_id",
+									"value": ""
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Loadsheet History",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{access_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": ""
+						},
+						"url": {
+							"raw": "{{base_url}}/api/driver/history/",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"driver",
+								"history",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Specific Loadsheet History",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{access_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/driver/history/:loadsheet_id/",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"driver",
+								"history",
+								":loadsheet_id",
+								""
+							],
+							"variable": [
+								{
+									"key": "loadsheet_id",
+									"value": "000002"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "tracking",
+			"item": [
+				{
+					"name": "Tracking",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": []
+						},
+						"url": {
+							"raw": "{{base_url}}/api/tracking/search/?job_id=job117",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"tracking",
+								"search",
+								""
+							],
+							"query": [
+								{
+									"key": "job_id",
+									"value": "job117"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": ""
+		},
+		{
+			"key": "access_token",
+			"value": ""
+		}
+	]
+}

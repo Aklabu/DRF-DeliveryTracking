@@ -99,7 +99,7 @@ class LoadSheetHeader(models.Model):
     
     class Meta:
         verbose_name = "Load Sheet"
-        verbose_name_plural = "Load Sheet List"
+        verbose_name_plural = "1. Load Sheet List"
 
     def __str__(self):
         return f"LoadSheet #{self.loadsheet_id} - {self.company_name}"
@@ -168,7 +168,7 @@ class LoadSheetTask(models.Model):
     
     class Meta:
         verbose_name = "Job"
-        verbose_name_plural = "Task List"
+        verbose_name_plural = "2. All Job List"
     
     def __str__(self):
         return self.job_id if self.job_id else f"Task ({self.task_id})"
