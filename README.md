@@ -108,23 +108,6 @@ DEFAULT_FROM_EMAIL=your-email@gmail.com
 TIME_ZONE=America/New_York
 ```
 
-**Environment Variables Explained:**
-
-| Variable | Description | Required | Default |
-|----------|-------------|----------|---------|
-| `SECRET_KEY` | Django secret key for cryptographic signing | Yes | None |
-| `DEBUG` | Enable debug mode (set to False in production) | Yes | True |
-| `ALLOWED_HOSTS` | Comma-separated list of allowed hostnames | Production only | localhost |
-| `DATABASE_URL` | Database connection string | No | SQLite |
-| `EMAIL_BACKEND` | Email backend class | Yes for email | Console backend |
-| `EMAIL_HOST` | SMTP server hostname | Yes for email | None |
-| `EMAIL_PORT` | SMTP server port | Yes for email | 587 |
-| `EMAIL_USE_TLS` | Use TLS encryption | Yes for email | True |
-| `EMAIL_HOST_USER` | SMTP username/email | Yes for email | None |
-| `EMAIL_HOST_PASSWORD` | SMTP password or app password | Yes for email | None |
-| `DEFAULT_FROM_EMAIL` | Default sender email address | Yes for email | None |
-| `TIME_ZONE` | Application timezone | No | UTC |
-
 **Important Notes:**
 * For Gmail, use an [App Password](https://support.google.com/accounts/answer/185833) instead of your regular password
 * Generate a strong SECRET_KEY using: `python -c 'from django.core.management.utils import get_random_secret_key; print(get_random_secret_key())'`
@@ -186,22 +169,6 @@ DATABASE_URL=postgres://username:password@hostname:5432/database_name
 * Authenticated endpoints: Driver profile management
 * Driver-only endpoints: Order management
 * Admin-only endpoints: System management
-
-## Deployment
-
-### Production Checklist
-- [ ] Set `DEBUG=False` in `.env`
-- [ ] Configure production database (PostgreSQL recommended)
-- [ ] Set `ALLOWED_HOSTS` with your domain(s)
-- [ ] Generate and set a strong `SECRET_KEY`
-- [ ] Set up static files serving with `python manage.py collectstatic`
-- [ ] Configure HTTPS/SSL certificates
-- [ ] Set up proper logging
-- [ ] Configure production email backend
-- [ ] Set up monitoring and error tracking
-- [ ] Configure database backups
-- [ ] Set up firewall and security rules
-- [ ] Review and update `TIME_ZONE` setting
 
 ### Environment-Specific Settings
 
